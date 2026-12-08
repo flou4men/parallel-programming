@@ -47,7 +47,7 @@
 | Оперативная память | от 32 до 512 ГБ на узел |
 | Межсоединение | InfiniBand QDR 40 Гбит/с |
 | Операционная система | CentOS 7.9 |
-| MPI / система заданий | Intel MPI 4 (`module load impi/4`), PBS/Torque + Moab (`qsub`, `qstat`) |
+| MPI / система заданий | Intel MPI 5 или OpenMPI (`module load intel/mpi5`), Slurm (`sbatch`, `squeue`) |
 | Компилятор на кластере | `mpicxx` (Intel MPI), флаги `-O2 -std=c++17` |
 
 ## Требования
@@ -88,8 +88,8 @@ py experiment.py --exe .\build\Release\matrix.exe --repeats 5
 ```bash
 # на кластере sk.ssau.ru (после входа по SSH/VPN университета)
 cd lab3pp
-qsub lab3.pbs        # одно задание на всю серию: сборка + все эксперименты
-qstat -a             # Q → R → C, результат в lab3_matrix_mpi.o<номер>
+sbatch lab3.sbatch   # одно задание на всю серию: сборка + все эксперименты
+squeue -u 2025-00234 # PD → R → готово, результат в lab3_matrix_mpi.o<номер>
 ```
 
 ```powershell
