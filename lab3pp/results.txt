@@ -1,0 +1,104 @@
+# Протокол экспериментов (л/р №3, MPI, SLURM)
+# Задание: 364625, узел запуска: n293.ssc
+# Узлы: n293 n294 n297 n298 
+# Выделено процессов: 32 (узлов: 4)
+# Размеры: 200 400 800 1200 1600 2000
+# Число процессов: 1 2 4 8 16 32
+# Замеров на точку: 3, прогревов: 1
+# Компилятор: g++ (GCC) 4.8.5 20150623 (Red Hat 4.8.5-44)
+srun: Warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+generated 200x200 matrices (A.txt, B.txt)
+N=200 procs=1 nodes=1 repeats=1 warmup=0 time_sec=0.010731 time_min_sec=0.010731 compute_sec=0.010546 comm_sec=0.000185 operations=16000000 memory_bytes=960000 gflops=1.491 hosts="n293.ssc"
+srun: Warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+N=200 procs=2 nodes=2 repeats=1 warmup=0 time_sec=0.008889 time_min_sec=0.008889 compute_sec=0.005567 comm_sec=0.003322 operations=16000000 memory_bytes=960000 gflops=1.800 hosts="n293.ssc,n294.ssc" verify=PASS max_diff=0.000e+00
+# Рабочая форма запуска MPI: srun
+$ srun -np 1 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+N=200 procs=1 nodes=1 repeats=3 warmup=1 time_sec=0.010631 time_min_sec=0.010049 compute_sec=0.009935 comm_sec=0.000114 operations=16000000 memory_bytes=960000 gflops=1.592 hosts="n293.ssc"
+$ srun -np 2 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+N=200 procs=2 nodes=2 repeats=3 warmup=1 time_sec=0.007389 time_min_sec=0.007003 compute_sec=0.004978 comm_sec=0.002025 operations=16000000 memory_bytes=960000 gflops=2.285 hosts="n293.ssc,n294.ssc"
+$ srun -np 4 ./matrix_mpi --repeats 3 --warmup 1 --verify
+N=200 procs=4 nodes=4 repeats=3 warmup=1 time_sec=0.004174 time_min_sec=0.004017 compute_sec=0.002469 comm_sec=0.001548 operations=16000000 memory_bytes=960000 gflops=3.983 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc" verify=PASS max_diff=0.000e+00
+$ srun -np 8 ./matrix_mpi --repeats 3 --warmup 1 
+N=200 procs=8 nodes=4 repeats=3 warmup=1 time_sec=0.001446 time_min_sec=0.001432 compute_sec=0.001019 comm_sec=0.000413 operations=16000000 memory_bytes=960000 gflops=11.174 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 16 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+N=200 procs=16 nodes=4 repeats=3 warmup=1 time_sec=0.001326 time_min_sec=0.001319 compute_sec=0.000542 comm_sec=0.000777 operations=16000000 memory_bytes=960000 gflops=12.131 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 32 ./matrix_mpi --repeats 3 --warmup 1 
+N=200 procs=32 nodes=4 repeats=3 warmup=1 time_sec=0.001085 time_min_sec=0.001064 compute_sec=0.000275 comm_sec=0.000789 operations=16000000 memory_bytes=960000 gflops=15.037 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 1 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+N=400 procs=1 nodes=1 repeats=3 warmup=1 time_sec=0.061113 time_min_sec=0.061102 compute_sec=0.060588 comm_sec=0.000514 operations=128000000 memory_bytes=3840000 gflops=2.095 hosts="n293.ssc"
+$ srun -np 2 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+N=400 procs=2 nodes=2 repeats=3 warmup=1 time_sec=0.031571 time_min_sec=0.031556 compute_sec=0.030362 comm_sec=0.001194 operations=128000000 memory_bytes=3840000 gflops=4.056 hosts="n293.ssc,n294.ssc"
+$ srun -np 4 ./matrix_mpi --repeats 3 --warmup 1 --verify
+N=400 procs=4 nodes=4 repeats=3 warmup=1 time_sec=0.016872 time_min_sec=0.016845 compute_sec=0.015156 comm_sec=0.001689 operations=128000000 memory_bytes=3840000 gflops=7.599 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc" verify=PASS max_diff=0.000e+00
+$ srun -np 8 ./matrix_mpi --repeats 3 --warmup 1 
+N=400 procs=8 nodes=4 repeats=3 warmup=1 time_sec=0.012219 time_min_sec=0.011637 compute_sec=0.007536 comm_sec=0.004101 operations=128000000 memory_bytes=3840000 gflops=10.999 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 16 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+N=400 procs=16 nodes=4 repeats=3 warmup=1 time_sec=0.007974 time_min_sec=0.007659 compute_sec=0.003794 comm_sec=0.003865 operations=128000000 memory_bytes=3840000 gflops=16.712 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 32 ./matrix_mpi --repeats 3 --warmup 1 
+N=400 procs=32 nodes=4 repeats=3 warmup=1 time_sec=0.004088 time_min_sec=0.003889 compute_sec=0.001968 comm_sec=0.001921 operations=128000000 memory_bytes=3840000 gflops=32.913 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 1 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+N=800 procs=1 nodes=1 repeats=3 warmup=1 time_sec=0.372280 time_min_sec=0.369647 compute_sec=0.366989 comm_sec=0.002658 operations=1024000000 memory_bytes=15360000 gflops=2.770 hosts="n293.ssc"
+$ srun -np 2 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+N=800 procs=2 nodes=2 repeats=3 warmup=1 time_sec=0.239936 time_min_sec=0.205472 compute_sec=0.200680 comm_sec=0.004792 operations=1024000000 memory_bytes=15360000 gflops=4.984 hosts="n293.ssc,n294.ssc"
+$ srun -np 4 ./matrix_mpi --repeats 3 --warmup 1 --verify
+N=800 procs=4 nodes=4 repeats=3 warmup=1 time_sec=0.123639 time_min_sec=0.123518 compute_sec=0.090583 comm_sec=0.032935 operations=1024000000 memory_bytes=15360000 gflops=8.290 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc" verify=PASS max_diff=0.000e+00
+$ srun -np 8 ./matrix_mpi --repeats 3 --warmup 1 
+N=800 procs=8 nodes=4 repeats=3 warmup=1 time_sec=0.069694 time_min_sec=0.067544 compute_sec=0.058814 comm_sec=0.008730 operations=1024000000 memory_bytes=15360000 gflops=15.160 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 16 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+N=800 procs=16 nodes=4 repeats=3 warmup=1 time_sec=0.034811 time_min_sec=0.033699 compute_sec=0.022959 comm_sec=0.010740 operations=1024000000 memory_bytes=15360000 gflops=30.387 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 32 ./matrix_mpi --repeats 3 --warmup 1 
+N=800 procs=32 nodes=4 repeats=3 warmup=1 time_sec=0.022646 time_min_sec=0.021515 compute_sec=0.013577 comm_sec=0.007938 operations=1024000000 memory_bytes=15360000 gflops=47.595 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 1 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+N=1200 procs=1 nodes=1 repeats=3 warmup=1 time_sec=1.219667 time_min_sec=1.218773 compute_sec=1.210484 comm_sec=0.008289 operations=3456000000 memory_bytes=34560000 gflops=2.836 hosts="n293.ssc"
+$ srun -np 2 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+N=1200 procs=2 nodes=2 repeats=3 warmup=1 time_sec=0.618451 time_min_sec=0.617278 compute_sec=0.605504 comm_sec=0.011774 operations=3456000000 memory_bytes=34560000 gflops=5.599 hosts="n293.ssc,n294.ssc"
+$ srun -np 4 ./matrix_mpi --repeats 3 --warmup 1 --verify
+N=1200 procs=4 nodes=4 repeats=3 warmup=1 time_sec=0.349236 time_min_sec=0.318962 compute_sec=0.302974 comm_sec=0.015988 operations=3456000000 memory_bytes=34560000 gflops=10.835 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc" verify=PASS max_diff=0.000e+00
+$ srun -np 8 ./matrix_mpi --repeats 3 --warmup 1 
+N=1200 procs=8 nodes=4 repeats=3 warmup=1 time_sec=0.202421 time_min_sec=0.178334 compute_sec=0.152022 comm_sec=0.026312 operations=3456000000 memory_bytes=34560000 gflops=19.379 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 16 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+N=1200 procs=16 nodes=4 repeats=3 warmup=1 time_sec=0.114909 time_min_sec=0.114024 compute_sec=0.096236 comm_sec=0.017788 operations=3456000000 memory_bytes=34560000 gflops=30.309 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 32 ./matrix_mpi --repeats 3 --warmup 1 
+N=1200 procs=32 nodes=4 repeats=3 warmup=1 time_sec=0.080665 time_min_sec=0.079563 compute_sec=0.062363 comm_sec=0.017200 operations=3456000000 memory_bytes=34560000 gflops=43.437 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 1 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+N=1600 procs=1 nodes=1 repeats=3 warmup=1 time_sec=3.263460 time_min_sec=3.257031 compute_sec=3.241253 comm_sec=0.015778 operations=8192000000 memory_bytes=61440000 gflops=2.515 hosts="n293.ssc"
+$ srun -np 2 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+N=1600 procs=2 nodes=2 repeats=3 warmup=1 time_sec=1.702523 time_min_sec=1.658461 compute_sec=1.636508 comm_sec=0.021953 operations=8192000000 memory_bytes=61440000 gflops=4.940 hosts="n293.ssc,n294.ssc"
+$ srun -np 4 ./matrix_mpi --repeats 3 --warmup 1 --verify
+N=1600 procs=4 nodes=4 repeats=3 warmup=1 time_sec=0.888952 time_min_sec=0.840612 compute_sec=0.809604 comm_sec=0.031008 operations=8192000000 memory_bytes=61440000 gflops=9.745 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc" verify=PASS max_diff=0.000e+00
+$ srun -np 8 ./matrix_mpi --repeats 3 --warmup 1 
+N=1600 procs=8 nodes=4 repeats=3 warmup=1 time_sec=0.451722 time_min_sec=0.441295 compute_sec=0.397096 comm_sec=0.044199 operations=8192000000 memory_bytes=61440000 gflops=18.564 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 16 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+N=1600 procs=16 nodes=4 repeats=3 warmup=1 time_sec=0.300734 time_min_sec=0.281879 compute_sec=0.246564 comm_sec=0.035315 operations=8192000000 memory_bytes=61440000 gflops=29.062 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 32 ./matrix_mpi --repeats 3 --warmup 1 
+N=1600 procs=32 nodes=4 repeats=3 warmup=1 time_sec=0.166350 time_min_sec=0.166046 compute_sec=0.142324 comm_sec=0.023722 operations=8192000000 memory_bytes=61440000 gflops=49.336 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 1 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 1 processes on 4 nodes, setting nnodes to 1
+N=2000 procs=1 nodes=1 repeats=3 warmup=1 time_sec=7.813731 time_min_sec=7.806494 compute_sec=7.779230 comm_sec=0.027264 operations=16000000000 memory_bytes=96000000 gflops=2.050 hosts="n293.ssc"
+$ srun -np 2 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't run 2 processes on 4 nodes, setting nnodes to 2
+N=2000 procs=2 nodes=2 repeats=3 warmup=1 time_sec=4.008474 time_min_sec=3.922343 compute_sec=3.887122 comm_sec=0.035221 operations=16000000000 memory_bytes=96000000 gflops=4.079 hosts="n293.ssc,n294.ssc"
+$ srun -np 4 ./matrix_mpi --repeats 3 --warmup 1 --verify
+N=2000 procs=4 nodes=4 repeats=3 warmup=1 time_sec=2.175319 time_min_sec=1.990037 compute_sec=1.944528 comm_sec=0.045509 operations=16000000000 memory_bytes=96000000 gflops=8.040 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc" verify=PASS max_diff=0.000e+00
+$ srun -np 8 ./matrix_mpi --repeats 3 --warmup 1 
+N=2000 procs=8 nodes=4 repeats=3 warmup=1 time_sec=1.150815 time_min_sec=1.094733 compute_sec=0.917459 comm_sec=0.177274 operations=16000000000 memory_bytes=96000000 gflops=14.615 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 16 ./matrix_mpi --repeats 3 --warmup 1 
+srun: Warning: can't honor --ntasks-per-node set to 8 which doesn't match the requested tasks 16 with the number of requested nodes 4. Ignoring --ntasks-per-node.
+N=2000 procs=16 nodes=4 repeats=3 warmup=1 time_sec=0.595241 time_min_sec=0.525658 compute_sec=0.488843 comm_sec=0.036815 operations=16000000000 memory_bytes=96000000 gflops=30.438 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"
+$ srun -np 32 ./matrix_mpi --repeats 3 --warmup 1 
+N=2000 procs=32 nodes=4 repeats=3 warmup=1 time_sec=0.324972 time_min_sec=0.310780 compute_sec=0.273573 comm_sec=0.037207 operations=16000000000 memory_bytes=96000000 gflops=51.483 hosts="n293.ssc,n294.ssc,n297.ssc,n298.ssc"

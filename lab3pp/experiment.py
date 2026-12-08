@@ -133,7 +133,14 @@ def update_readme(rows, charts, source="local"):
         return header + head + "".join(lines)
 
     nodes = max(r["nodes"] for r in rows)
-    verified = "PASS" if all(r["verified"] == "PASS" for r in rows) else "FAIL"
+    # Строки без встроенной сверки помечены SKIP: на кластере --verify идёт только для p=4.
+    statuses = [r["verified"] for r in rows if r.get("series", "threads") == "threads"]
+    if "FAIL" in statuses:
+        verified = "FAIL"
+    elif "PASS" in statuses:
+        verified = "PASS"
+    else:
+        verified = "SKIP"
     images = ""
     if charts:
         images = ("\n![Время и производительность](performance.png)\n\n"
@@ -213,6 +220,8 @@ def rows_from_log(path):
     for line in text.splitlines():
         line = line.strip()
         if not line.startswith("N="):
+            continue
+        if "warmup=0" in line:   # предполётная проверка MPI — не часть серии
             continue
         fields = dict(re.findall(r"(\w+)=(\"[^\"]*\"|\S+)", line))
         n = int(fields["N"])
